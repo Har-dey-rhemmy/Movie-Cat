@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie-Cat</title>
+    <link rel="stylesheet" href="movie.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Movie-Cat</h1>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by title, genre, or director..." oninput="performSearch()">
+            
+            <select id="genreSelect" onchange="performSearch()">
+                <option value="">All Genres</option>
+                </select>
+            
+            <button onclick="performSearch()">Search</button>
+        </div>
+
+        <div id="metrics" class="metrics"></div>
+
+        <div id="results" class="results-grid"></div>
+    </div>
+
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modalImage" class="modal-poster" src="" alt="Movie Poster">
+                <div class="modal-details">
+                    <h2 id="modalTitle">Movie Title</h2>
+                    <p id="modalMeta">Director & Year</p>
+                    <p id="modalSynopsis">Full synopsis goes here...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="movie.js"></script>
+</body>
+</html>
